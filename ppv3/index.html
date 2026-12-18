@@ -15,8 +15,25 @@
     </head>
     <body>
         <h1>Are we PPv3 yet?</h1>
-        <h1 class="ppv3">24h LEFT</h1>
+        <h1 class="ppv3" id="countdown">19/12/2026 20:00 CET</h1>
         <a href="https://scoresaber.com/ppv3" class="scoresaber">PPv3 "countdown"</a><br>
         <a href="https://scoresaber.com/" class="scoresaber">Visit ScoreSaber</a>
+        <script>
+            // 19 December 2026, 20:00 Italian time (CET, UTC+1): the same instant in every timezone
+            const target = Date.parse("2026-12-19T20:00:00+01:00");
+            const countdown = document.getElementById("countdown");
+            const pad = n => String(n).padStart(2, "0");
+
+            function tick() {
+                const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+                const h = Math.floor(left / 3600);
+                const m = Math.floor(left / 60) % 60;
+                countdown.textContent = `${pad(h)}h ${pad(m)}m ${pad(left % 60)}s LEFT`;
+                if (left === 0) clearInterval(timer);
+            }
+
+            const timer = setInterval(tick, 1000);
+            tick();
+        </script>
     </body>
 </html>
