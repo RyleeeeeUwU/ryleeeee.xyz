@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16181c">
+<title>OpenLink</title>
+<meta name="description" content="OpenLink streams PCVR from a Windows or Linux PC to a Meta Quest, over USB or Wi-Fi. Free and open source.">
+<meta property="og:title" content="OpenLink">
+<meta property="og:description" content="Streams PCVR from a Windows or Linux PC to a Meta Quest, over USB or Wi-Fi.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="name" href="./"><img src="icon.png" alt="" width="36" height="36">OpenLink</a>
+  <nav>
+    <a href="#setup">Setup</a>
+    <a href="https://github.com/RyleeeeeUwU/openlink">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Zero compromises, native SteamVR streaming for Meta Quest headsets</h1>
+  <p class="intro">OpenLink streams PCVR to your Meta Quest headset over USB or Wi-Fi. SteamVR
+  treats the Quest like any other native SteamVR headset. It runs on Windows and Linux, and it's free and
+  open source!</p>
+
+  <h2 id="download">Download</h2>
+  <p>Version 0.3.0, the first open beta. You need the file for your PC and the Quest app, both from
+  the same release.</p>
+  <ul class="files">
+    <li><a href="https://github.com/RyleeeeeUwU/openlink/releases/download/v0.3.0/openlink-0.3.0-3b38895-windows-x86_64.zip">Windows</a> <span>zip, 4.7 MB</span></li>
+    <li><a href="https://github.com/RyleeeeeUwU/openlink/releases/download/v0.3.0/openlink-0.3.0-3b38895-linux-x86_64.zip">Linux</a> <span>zip, 7.4 MB</span></li>
+    <li><a href="https://github.com/RyleeeeeUwU/openlink/releases/download/v0.3.0/openlink-0.3.0-3b38895-quest.apk">Quest app</a> <span>apk, 4.0 MB</span></li>
+  </ul>
+  <p><a href="https://github.com/RyleeeeeUwU/openlink/releases">Release notes and other versions</a></p>
+
+  <img class="shot" src="app.webp" width="1720" height="1240"
+       alt="The Video page of the OpenLink desktop app, with settings for refresh rate, resolution, foveated encoding and bitrate.">
+
+  <h2>How it works</h2>
+  <p>SteamVR's frames go straight to your GPU's H.265 encoder without being copied through main
+  memory. On a Quest 3 at 90 Hz, it takes 27 ms over USB from the game handing over a frame to the
+  headset showing it, or 30 ms over Wi-Fi 6. <b>That was measured on Windows with an RX 6800 at
+  160 Mbit/s.</b></p>
+  <p>The headset sends its tracking as it is, and the prediction happens on the PC. For controllers
+  you can choose between a 1 to 1 replica of Oculus Link's prediction, which suits Beat Saber, and a more
+  precise and careful one that overshoots less.</p>
+  <p>Audio is handled using Steam Link streaming speakers and microphone drivers on Windows, and with PipeWire on Linux.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>A Quest 2, 3 or 3S. Most testing so far was on a Quest 3.</li>
+    <li>Windows 10 or 11, or a Linux distro with PipeWire.</li>
+    <li>An AMD or NVIDIA GPU that can encode H.265 through Vulkan Video, with an up-to-date driver.
+    On Linux with AMD, that means an RX 6000 or newer.</li>
+    <li>Steam and SteamVR.</li>
+    <li>A USB 3 cable, or 5 or 6 GHz Wi-Fi with the PC on Ethernet.</li>
+  </ul>
+
+  <h2 id="setup">Setup</h2>
+  <ol>
+    <li>Unpack the zip somewhere it can stay, <b>SteamVR loads the driver from that folder.</b></li>
+    <li>Close SteamVR and start OpenLink. On its Setup page, install whatever is marked as
+    missing.</li>
+    <li>Install the Quest app on the headset, from the Quest's browser or with
+    <code>adb install -r filename.apk</code> if you use developer mode.</li>
+    <li>Plug the headset in, open OpenLink on it and allow the USB connection.</li>
+    <li>Start SteamVR from Steam, then a game.</li>
+  </ol>
+  <p>To play over Wi-Fi, choose it on the Connection page. The README in the zip covers the rest.</p>
+
+  <h2>Known gaps</h2>
+  <ul>
+    <li>Intel GPUs haven't been tested.</li>
+    <li>The PC hotspot, for playing wirelessly without a router, is very experimental and only works on Windows.</li>
+    <li>Motion smoothing is also very experimental, it's off by default.</li>
+    <li>SteamVR shows the headset's battery but not the controllers', because the Horizon OS doesn't
+    share it with apps.</li>
+  </ul>
+  <p>If something else breaks, press "Gather logs" in the app, make it happen again, and
+  <a href="https://github.com/RyleeeeeUwU/openlink/issues">open an issue</a>. <b>The log file can contain your user name, network name and Steam account name.</b></p>
+</main>
+
+<footer>
+  <p>OpenLink is licensed under the
+  <a href="https://github.com/RyleeeeeUwU/openlink/blob/main/LICENSE">GPL-3.0</a>.
+  It isn't affiliated with Meta or Valve, of course.</p>
+</footer>
+
+</body>
+</html>
